@@ -1,6 +1,8 @@
 import express, { type Request, type Response } from "express";
 
 import {body, validationResult} from "express-validator";
+import { RequestValidationError } from "../errors/request-validation-error.js";
+import { DatabaseConnectionError } from "../errors/database-connection-error.js";
 
 
 const router = express.Router();
@@ -18,16 +20,14 @@ router.post("/api/users/signup", [
 
     if(!errors.isEmpty()) {
         // this is javascript land (not ts)
-        const error = new Error('Invalid email or password');
-        error.reasons = errors.array()
-        throw error;
+        throw new RequestValidationError(errors.array());
     }
 
     const {email, password} = req.body;
 
     console.log("Creating a new user with email: ", email, " and password: ", password);
 
-    throw new Error('Error connecting to database');
+    throw new DatabaseConnectionError();
 
     res.send({});
 
