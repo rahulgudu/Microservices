@@ -1,7 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { RequestValidationError } from "../errors/request-validation-error.js";
-import { DatabaseConnectionError } from "../errors/database-connection-error.js";
-
+import { CustomError } from "../errors/custom-error.js";
 
 export const errorHandler = (
     err: Error,
@@ -9,18 +7,13 @@ export const errorHandler = (
     res: Response,
     next: NextFunction
 ) => {
-    if (err instanceof RequestValidationError) {
-        
-
-        return res.status(err.statusCode).send({ errors: err.sealizeErrors() });
+    if (err instanceof CustomError) {
+        return res.status(err.statusCode).send({ errors: err.serializeErrors() });
     }
 
-    if (err instanceof DatabaseConnectionError) {
-        console.log("Handeling this error as a db connection error")
-        return res.status(err.statsusCode).send({ errors: err.serializeErrors() });
-    }
+    console.error(err);
 
     res.status(400).send({
         errors: [{ message: "Something went wrong" }]
     });
-}
+};

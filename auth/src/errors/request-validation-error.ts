@@ -1,17 +1,10 @@
 import type { ValidationError } from "express-validator";
+import { CustomError } from "./custom-error.js";
 
-interface CustomError {
-    statusCode: number;
-    serializeErrors(): {
-        message: string;
-        field?: string;
-    }[]
-}
-
-export class RequestValidationError extends Error implements CustomError {
+export class RequestValidationError extends CustomError {
     statusCode = 400;
     constructor(private errors: ValidationError[]) {
-        super();
+        super("Invalid request parameters");
 
         // Only because we are extending a built in class.
         Object.setPrototypeOf(this, RequestValidationError.prototype);
@@ -19,7 +12,10 @@ export class RequestValidationError extends Error implements CustomError {
 
     serializeErrors() {
         return this.errors.map((error) => {
-            return { message: error.msg, field: error.param }
+            if (error.type === "field") {
+                return { message: String(error.msg), field: error.path };
+            }
+            return { message: String(error.msg) };
         });
     }
 }
