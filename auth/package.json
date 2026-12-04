@@ -5,6 +5,7 @@
     "express": "^4.22.3",
     "express-async-errors": "^3.1.1",
     "express-validator": "^7.3.2",
+    "mongoose": "^9.13.2",
     "typescript": "^7.0.2"
   },
   "name": "auth",
