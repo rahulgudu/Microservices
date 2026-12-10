@@ -4,6 +4,7 @@ import {body, validationResult} from "express-validator";
 import { RequestValidationError } from "../errors/request-validation-error.js";
 import { DatabaseConnectionError } from "../errors/database-connection-error.js";
 import { User } from "../models/user.js";
+import { BadRequestError } from "../errors/bad-request-error.js";
 
 
 const router = express.Router();
@@ -30,7 +31,7 @@ router.post("/api/users/signup", [
 
     if(existingUser) {
         console.log("Email in use");
-        return res.send({});
+        throw new BadRequestError("Email in use");
     }
 
     const user = User.build({email, password});
