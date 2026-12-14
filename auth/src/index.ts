@@ -3,6 +3,7 @@ import "express-async-errors";
 import { json } from "body-parser";
 import mongoose from "mongoose";
 import cookieSession from "cookie-session";
+import jwt from "jsonwebtoken";
 
 import { currentUserRouter } from "./routes/current-user.js";
 import { signinRouter } from "./routes/signin.js";
@@ -13,6 +14,8 @@ import { NotFoundError } from "./errors/not-found-error.js";
 
 
 const app = express();
+// NGINX terminates HTTPS and forwards requests to Express over HTTP.
+app.set("trust proxy", 1);
 app.use(json());
 app.use(
     cookieSession(
