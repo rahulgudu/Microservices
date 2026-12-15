@@ -20,3 +20,9 @@ bash scripts/fix-ingress.sh && IMAGE_TAG=auth skaffold dev
 
 The script targets only `docker-desktop`. If it fails, the command stops before
 starting Skaffold. It preserves the admission webhook configuration.
+It first checks the webhook and restarts the controller only if validation fails.
+After a restart, it retries webhook connection refusals and timeouts for about
+one minute and validates all manifests before starting Skaffold.
+
+If Kubernetes reports an unknown field such as `vlaueFrom`, fix the YAML field
+name (`valueFrom` in this case). Restarting ingress does not fix manifest typos.
