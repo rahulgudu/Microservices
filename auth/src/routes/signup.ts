@@ -43,7 +43,7 @@ router.post(
     const userJWT = jwt.sign({
       id: user.directModifiedPaths,
       email: user.email,
-    }, "hello-how-are-you");
+    }, process.env.JWT_KEY!);
 
     req.session = {
         jwt: userJWT
