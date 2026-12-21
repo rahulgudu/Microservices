@@ -5,6 +5,7 @@ IMAGE_TAG=auth skaffold dev
 ```
 
 Next time you see 502, run:
+
 ```
 kubectl logs deploy/auth-depl --tail=50
 ```
