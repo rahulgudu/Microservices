@@ -11,7 +11,7 @@
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.2",
-    "typescript": "^7.0.2"
+    "typescript": "5.9.3"
   },
   "name": "auth",
   "version": "1.0.0",
@@ -19,10 +19,13 @@
   "main": "index.js",
   "scripts": {
     "start": "tsx watch src/index.ts",
-    "test": "jest --watchAll --no-cache"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watchAll --no-cache"
   },
   "jest": {
-    "preset": "ts-jest",
+    "preset": "ts-jest/presets/default-esm",
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
     "testEnvironment": "node",
     "setupFilesAfterEnv": [
       "./src/test/setup.ts"
